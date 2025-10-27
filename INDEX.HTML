@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Time Machine </title>
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: #000;
+            color: #fff;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial
+        }
+        
+        .stage {
+            height: 100%;
+            display: grid;
+            place-items: center
+        }
+        
+        .card {
+            width: min(720px, 90%);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+            text-align: center;
+        }
+        
+        h1 {
+            margin: 0 0 14px 0;
+            font-size: 20px;
+            letter-spacing: 0.6px
+        }
+        
+        .controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center
+        }
+        
+        input[type=number] {
+            flex: 1;
+            max-width: 200px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            text-align: center
+        }
+        
+        input[type=number]::placeholder {
+            color: rgba(255, 255, 255, 0.5)
+        }
+        
+        button {
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: none;
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            color: #041;
+            cursor: pointer;
+            font-weight: 600
+        }
+        
+        .info {
+            margin-top: 24px;
+            font-size: 16px;
+            min-height: 40px;
+            transition: opacity .4s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stage">
+        <div class="card">
+            <h1>Time Machine ❤️</h1>
+            <div class="controls">
+                <input id="timeInput" type="number" placeholder="ENTER A FUTURE YEAR" />
+                <button id="startBtn">TRAVEL</button>
+            </div>
+            <div class="info" id="messageArea"> </div>
+        </div>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById('startBtn');
+        const input = document.getElementById('timeInput');
+        const messageArea = document.getElementById('messageArea');
+
+        const messages = [
+            'Building warmhole...',
+            'Calling aliens...',
+            'Missed call recieved from narender modi...',
+            'Checking aliens mood...',
+            'Taking permission from your parents...',
+            '',
+            '2026 M TO DUNIYA KHATAM H 💀'
+        ];
+
+        function showMessageSequentially(value) {
+            let i = 0;
+
+            function next() {
+                if (i < messages.length) {
+                    messageArea.style.opacity = 0;
+                    setTimeout(() => {
+                        messageArea.textContent = messages[i].replace('coordinates', value);
+                        messageArea.style.opacity = 1;
+                        i++;
+                        setTimeout(next, 1200);
+                    }, 400);
+                }
+            }
+            next();
+        }
+
+        startBtn.addEventListener('click', () => {
+            const value = input.value || 'time';
+            showMessageSequentially(value);
+        });
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') startBtn.click();
+        });
+    </script>
+</body>
+
+</html>
