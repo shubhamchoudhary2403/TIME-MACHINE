@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Time Machine </title>
+    <title>Time Machine</title>
     <style>
         html,
         body {
@@ -12,13 +12,16 @@
             margin: 0;
             background: #000;
             color: #fff;
-            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            overflow: hidden;
         }
         
         .stage {
             height: 100%;
             display: grid;
-            place-items: center
+            place-items: center;
+            position: relative;
+            overflow: hidden;
         }
         
         .card {
@@ -29,19 +32,21 @@
             border-radius: 14px;
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
             text-align: center;
+            z-index: 1;
+            transition: opacity 1s ease;
         }
         
         h1 {
             margin: 0 0 14px 0;
             font-size: 20px;
-            letter-spacing: 0.6px
+            letter-spacing: 0.6px;
         }
         
         .controls {
             display: flex;
             gap: 10px;
             align-items: center;
-            justify-content: center
+            justify-content: center;
         }
         
         input[type=number] {
@@ -54,11 +59,11 @@
             color: #fff;
             font-size: 16px;
             outline: none;
-            text-align: center
+            text-align: center;
         }
         
         input[type=number]::placeholder {
-            color: rgba(255, 255, 255, 0.5)
+            color: rgba(255, 255, 255, 0.5);
         }
         
         button {
@@ -68,7 +73,7 @@
             background: linear-gradient(90deg, #3b82f6, #06b6d4);
             color: #041;
             cursor: pointer;
-            font-weight: 600
+            font-weight: 600;
         }
         
         .info {
@@ -77,34 +82,129 @@
             min-height: 40px;
             transition: opacity .4s ease;
         }
+        
+        .final-para {
+            position: absolute;
+            top: 10%;
+            width: 100%;
+            text-align: center;
+            font-size: 18px;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            z-index: 2;
+        }
+        
+        .falling-text {
+            position: absolute;
+            font-size: 22px;
+            animation: fall 4s linear infinite;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        #loveBtn {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            padding: 14px 24px;
+            font-size: 18px;
+            background: linear-gradient(90deg, #ff0080, #ff8c00);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            z-index: 3;
+            transition: opacity 1s ease;
+        }
+        /* Glowing Love Text */
+        
+        .love-text {
+            position: absolute;
+            font-size: 28px;
+            color: #ff66cc;
+            animation: fallLove 7s linear infinite, glow 2s ease-in-out infinite alternate;
+            pointer-events: none;
+            user-select: none;
+            text-shadow: 0 0 12px #ff80bf, 0 0 25px #ff00a0;
+            opacity: 0.9;
+        }
+        
+        @keyframes fallLove {
+            0% {
+                transform: translateY(-60px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 8px #ff80bf, 0 0 15px #ff00a0;
+                opacity: 1;
+            }
+            to {
+                text-shadow: 0 0 25px #ff66cc, 0 0 40px #ff1493;
+                opacity: 0.7;
+            }
+        }
     </style>
 </head>
 
 <body>
     <div class="stage">
-        <div class="card">
+        <div class="final-para" id="finalPara">
+            <h3>Pr ek chiz h jo kabhi khatam nhi hogi wo h aapke liye mera pyaar 😚💗<br> I really want to say I’m sorry for the way it came out , I didn’t mean to sound harsh or make you feel bad , You looked amazing — you always do — and I’ve never had
+                an issue with how you express yourself. I just got a little protective, especially now that more people follow you. Please don’t stay upset, my sunshine ☀ I just want us to be good again… you’re my peace, my favourite person and I can’t
+                stand it when your smile fades 😭😭💞
+            </h3>
+        </div>
+
+        <div class="card" id="mainCard">
             <h1>Time Machine ❤️</h1>
             <div class="controls">
-                <input id="timeInput" type="number" placeholder="ENTER A FUTURE YEAR" />
-                <button id="startBtn">TRAVEL</button>
+                <input id="timeInput" type="number" placeholder="time machine" />
+                <button id="startBtn">Travel</button>
             </div>
-            <div class="info" id="messageArea"> </div>
+            <div class="info" id="messageArea"></div>
         </div>
+
+        <button id="loveBtn">FORGIVE BTN 🥺</button>
     </div>
 
     <script>
         const startBtn = document.getElementById('startBtn');
         const input = document.getElementById('timeInput');
         const messageArea = document.getElementById('messageArea');
+        const finalPara = document.getElementById('finalPara');
+        const loveBtn = document.getElementById('loveBtn');
+        const mainCard = document.getElementById('mainCard');
+        let sorryInterval;
 
         const messages = [
             'Building warmhole...',
             'Calling aliens...',
-            'Missed call recieved from narender modi...',
+            'Missed call received from Narendra Modi...',
             'Checking aliens mood...',
             'Taking permission from your parents...',
             '',
-            '2026 M TO DUNIYA KHATAM H 💀'
+            '26 M TO DUNIYA KHATAM H 💀'
         ];
 
         function showMessageSequentially(value) {
@@ -119,13 +219,77 @@
                         i++;
                         setTimeout(next, 1200);
                     }, 400);
+                } else {
+                    setTimeout(() => {
+                        finalPara.style.opacity = 1;
+
+                        // After 10 seconds -> start sorry texts
+                        setTimeout(startSorryRain, 10000);
+
+                        // After 20 seconds -> show button
+                        setTimeout(() => {
+                            loveBtn.style.display = 'block';
+                            loveBtn.style.opacity = 1;
+                        }, 20000);
+                    }, 1200);
                 }
             }
             next();
         }
 
+        function startSorryRain() {
+            const stage = document.querySelector('.stage');
+            const texts = ['😢', '😭', 'I am sorry baccha', 'sorry', '💔', '🥺', '😭'];
+
+            function createFallingSorry() {
+                const span = document.createElement('span');
+                span.className = 'falling-text';
+                span.textContent = texts[Math.floor(Math.random() * texts.length)];
+                span.style.left = Math.random() * 100 + 'vw';
+                span.style.animationDuration = 3 + Math.random() * 3 + 's';
+                span.style.fontSize = 18 + Math.random() * 14 + 'px';
+                stage.appendChild(span);
+                setTimeout(() => span.remove(), 6000);
+            }
+
+            sorryInterval = setInterval(createFallingSorry, 250);
+        }
+
+        loveBtn.addEventListener('click', () => {
+            // Fade out everything
+            finalPara.style.opacity = 0;
+            mainCard.style.opacity = 0;
+            loveBtn.style.opacity = 0;
+
+            // Stop sorry texts
+            clearInterval(sorryInterval);
+            document.querySelectorAll('.falling-text').forEach(el => el.remove());
+
+            // Start "I Love You" falling after fade
+            setTimeout(startLoveRain, 2000);
+        });
+
+        function startLoveRain() {
+            const stage = document.querySelector('.stage');
+            const texts = ['THANKU BACCHA','I Love You ❤️', '💖', 'I Love You💞', '😘', '💗'];
+
+            function createFallingLove() {
+                const span = document.createElement('span');
+                span.className = 'love-text';
+                span.textContent = texts[Math.floor(Math.random() * texts.length)];
+                span.style.left = Math.random() * 100 + 'vw';
+                span.style.animationDuration = 6 + Math.random() * 4 + 's';
+                span.style.fontSize = 24 + Math.random() * 18 + 'px';
+                stage.appendChild(span);
+                setTimeout(() => span.remove(), 9000);
+            }
+
+            setInterval(createFallingLove, 400);
+        }
+
         startBtn.addEventListener('click', () => {
             const value = input.value || 'time';
+            finalPara.style.opacity = 0;
             showMessageSequentially(value);
         });
 
